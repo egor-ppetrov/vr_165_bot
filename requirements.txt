@@ -1,0 +1,6 @@
+aiogram2
+aoischedule
+asyncio
+logging
+datetime
+sqlite
