@@ -1,37 +1,76 @@
-# vr_165_bot
+# vr_165_bot — school schedule bot (grades 5–11)
 
-Telegram-бот школьного расписания мероприятий (aiogram 2 + SQLite).
+<a href="https://github.com/egor-ppetrov/vr_165_bot"></a>
+<a href="https://t.me/egor_ppetrov"></a>
 
-## Что умеет
+A Telegram bot for a school schedule: students register by class and receive
+tomorrow's event plan every day.
 
-- `/start` — регистрация: пользователь вводит класс (5–11) и попадает в рассылку.
-- `/ras` — рассылка планов мероприятий на завтра всем активным пользователям
-  (время, название, место, ответственный).
-- Ежедневно в 13:03 — автоматическая рассылка планов на завтра.
-- `/new` — создание мероприятия пошаговым диалогом (только для админа, `role = 1`).
-- `/stop` — отключение от рассылки.
+## Commands
 
-## Запуск
+| Command | What it does |
+| --- | --- |
+| `/start` | Register: pick your grade (5–11) |
+| `/ras` | Tomorrow's plan for your grade — on demand |
+| `/new` | Create an event (admin only, step-by-step form: name, grade, date, time, place, responsible person) |
+| `/stop` | Unsubscribe from the mailing |
+
+On top of that, the bot broadcasts tomorrow's plan to all active users every
+day at 13:03 (`aioschedule`).
+
+## Stack
+
+`Python` `aiogram 2` `SQLite` `aioschedule`
+
+- `main.py` — bot logic and the FSM event-creation form;
+- `db.py` — the SQLite data layer;
+- `Procfile` — worker entry point: `python main.py`.
+
+## Running it
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
-
-# токен от @BotFather — только в переменной окружения, в коде его нет
-export BOT_TOKEN=123456789:AA...
-
+export BOT_TOKEN=...   # token from @BotFather — never commit it to the code
 python main.py
 ```
 
-При деплое (Heroku-совместимые платформы): задайте переменную окружения
-`BOT_TOKEN` в настройках приложения; версия Python указана в `.python-version`.
+> The bot token must come from the `BOT_TOKEN` environment variable, never from the source code.
 
-## Структура
+---
 
-- `main.py` — бот, хендлеры, рассылка и планировщик.
-- `db.py` — доступ к SQLite (`users`, `schedule`).
-- `db.sql` — файл базы данных (не SQL-скрипт).
+## Русская версия
 
-> **Важно:** токен, ранее записанный в `main.py`, считается скомпрометированным
-> (он остался в истории git) — отзовите его через @BotFather и используйте новый.
+# vr_165_bot — бот расписания для классов 5–11
+
+Telegram-бот школьного расписания: ученики регистрируются по классу и каждый
+день получают план мероприятий на завтра.
+
+### Команды
+
+| Команда | Что делает |
+| --- | --- |
+| `/start` | Регистрация: указать класс (5–11) |
+| `/ras` | План на завтра для вашего класса — по запросу |
+| `/new` | Создать событие (только админ, пошаговая форма: название, класс, дата, время, место, ответственный) |
+| `/stop` | Отписаться от рассылки |
+
+Дополнительно бот сам рассылает план на завтра каждый день в 13:03
+(`aioschedule`) всем активным пользователям.
+
+### Стек
+
+`Python` `aiogram 2` `SQLite` `aioschedule`
+
+- `main.py` — логика бота и FSM-форма создания события;
+- `db.py` — слой доступа к SQLite;
+- `Procfile` — запуск воркера: `python main.py`.
+
+### Запуск
+
+```bash
+pip install -r requirements.txt
+export BOT_TOKEN=...   # токен от @BotFather — не коммитить в код
+python main.py
+```
+
+> Токен бота должен задаваться переменной окружения (`BOT_TOKEN`), а не храниться в коде.
